@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Gallery</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Poppins;
+}
+
+/* BG VIDEO */
+video.bg {
+    position:fixed;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    z-index:-1;
+}
+
+/* NAV */
+nav {
+    text-align:right;
+    padding:20px;
+}
+nav a {
+    color:white;
+    margin-left:15px;
+    text-decoration:none;
+}
+
+/* GLASS */
+.glass {
+    margin:20px;
+    padding:25px;
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(15px);
+    border-radius:20px;
+}
+
+/* GALLERY */
+.gallery {
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.gallery img {
+    width:220px;
+    height:300px;
+    object-fit:contain;
+    background: rgba(0,0,0,0.3);
+    border-radius:15px;
+    padding:5px;
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+
+.gallery img:hover {
+    transform:scale(1.05);
+}
+
+/* VIDEO TITLE */
+.video-title {
+    text-align:center;
+    margin:25px 0 15px;
+    color:white;
+    font-weight:bold;
+    font-size:18px;
+}
+
+/* VIDEO (SUDAH DIPERKECIL & CENTER) */
+video.main {
+    width:60%;
+    max-width:500px;
+    display:block;
+    margin:0 auto;
+    border-radius:15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+
+/* POPUP */
+.popup {
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background: rgba(0,0,0,0.8);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:999;
+}
+
+.popup img {
+    max-width:90%;
+    max-height:90%;
+    border-radius:15px;
+}
+
+.popup span {
+    position:absolute;
+    top:20px;
+    right:30px;
+    font-size:30px;
+    color:white;
+    cursor:pointer;
+}
+
+/* CONTACT */
+.contact {
+    text-align:center;
+    margin-top:20px;
+}
+.contact i {
+    font-size:25px;
+    margin:10px;
+    color:white;
+}
+</style>
+</head>
+
+<body>
+
+<!-- VIDEO BG -->
+<video autoplay muted loop class="bg">
+    <source src="cherry-blossom-tree-wallpaperwaifu-com.mp4">
+</video>
+
+<!-- NAV -->
+<nav>
+    <a href="index.html">Profile</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="portfolio.html">Portofolio</a>
+</nav>
+
+<!-- CONTENT -->
+<div class="glass">
+
+<div class="gallery">
+    <img src="foto11jpeg.jpeg" onclick="openPopup(this)">
+    <img src="fotonew.jpeg" onclick="openPopup(this)">
+    <img src="profilenew.jpeg" onclick="openPopup(this)">
+    <img src="tambahan2.jpeg" onclick="openPopup(this)">
+    <img src="tanmbahan1.jpeg" onclick="openPopup(this)">
+</div>
+
+<div class="video-title">🎬 Video Motivasi Saya</div>
+
+<video controls class="main">
+    <source src="motivasi.mp4">
+</video>
+
+</div>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+    <span onclick="closePopup()">&times;</span>
+    <img id="popup-img">
+</div>
+
+<!-- CONTACT -->
+<div class="contact">
+    <a href="#"><i class="fab fa-whatsapp"></i></a>
+    <a href="#"><i class="fab fa-instagram"></i></a>
+</div>
+
+<script>
+function openPopup(img){
+    document.getElementById("popup").style.display="flex";
+    document.getElementById("popup-img").src = img.src;
+}
+
+function closePopup(){
+    document.getElementById("popup").style.display="none";
+}
+</script>
+
+</body>
+</html>

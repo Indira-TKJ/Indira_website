@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Portofolio</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+body { 
+    margin:0; 
+    font-family:Poppins; 
+    color:white;
+}
+
+/* BG VIDEO */
+video.bg {
+    position:fixed;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    z-index:-1;
+}
+
+/* NAV */
+nav {
+    text-align:right;
+    padding:20px;
+}
+nav a {
+    color:white;
+    margin-left:15px;
+    text-decoration:none;
+}
+
+/* TITLE */
+.title {
+    text-align:center;
+    margin-top:20px;
+    font-size:28px;
+    font-weight:bold;
+}
+
+/* GRID */
+.container {
+    padding:40px;
+    display:grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap:30px;
+    justify-items:center;
+}
+
+@media(max-width:768px){
+    .container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* CARD */
+.card {
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(15px);
+    padding:20px;
+    border-radius:15px;
+    text-align:center;
+    width:300px;
+}
+
+/* IMAGE */
+.card img {
+    width:100%;
+    max-height:200px;
+    object-fit:contain;
+    border-radius:10px;
+    margin-top:10px;
+    background: rgba(0,0,0,0.2);
+    padding:5px;
+    cursor: zoom-in;
+}
+
+/* POPUP FULLSCREEN */
+.popup {
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background: rgba(0,0,0,0.95);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:999;
+}
+
+.popup img {
+    max-width:95%;
+    max-height:95%;
+    border-radius:10px;
+}
+
+/* CLOSE BTN */
+.close {
+    position:absolute;
+    top:20px;
+    right:30px;
+    font-size:30px;
+    cursor:pointer;
+}
+
+/* SKILL */
+.skill {
+    margin:40px;
+    padding:25px;
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(15px);
+    border-radius:15px;
+}
+
+.skill h2 {
+    text-align:center;
+}
+
+/* BAR */
+.bar {
+    margin:15px 0;
+}
+.progress {
+    width:100%;
+    height:10px;
+    background: rgba(255,255,255,0.3);
+    border-radius:10px;
+}
+.progress div {
+    height:10px;
+    border-radius:10px;
+    background: linear-gradient(90deg,#00f0ff,#00ff95);
+}
+
+/* PROJECT */
+.project {
+    margin:40px;
+    padding:25px;
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(15px);
+    border-radius:15px;
+}
+.project h2 {
+    text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<video autoplay muted loop class="bg">
+    <source src="cherry-blossom-tree-wallpaperwaifu-com.mp4">
+</video>
+
+<nav>
+    <a href="index.html">Profile</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="portfolio.html">Portofolio</a>
+</nav>
+
+<div class="title">📁 Portofolio Saya</div>
+
+<div class="container">
+
+<div class="card">
+    <h3>Sertifikat PKL</h3>
+    <img src="sertifikatpkl.jpg.jpeg" onclick="openPopup(this)">
+</div>
+
+<div class="card">
+    <h3>CV</h3>
+    <img src="cvaja.jpeg" onclick="openPopup(this)">
+</div>
+
+</div>
+
+<!-- SKILL -->
+<div class="skill">
+<h2>💻 Keahlian TKJ</h2>
+
+<div class="bar">
+<p>Networking</p>
+<div class="progress"><div style="width:85%"></div></div>
+</div>
+
+<div class="bar">
+<p>Instalasi OS</p>
+<div class="progress"><div style="width:90%"></div></div>
+</div>
+
+<div class="bar">
+<p>Routing & Switching</p>
+<div class="progress"><div style="width:80%"></div></div>
+</div>
+
+<div class="bar">
+<p>Web Development</p>
+<div class="progress"><div style="width:75%"></div></div>
+</div>
+
+</div>
+
+<!-- PROJECT -->
+<div class="project">
+<h2>🚀 Pengalaman</h2>
+<p>• Instalasi jaringan LAN & WiFi</p>
+<p>• Konfigurasi router dan IP Address</p>
+<p>• Instalasi Windows & Linux</p>
+<p>• Membuat website portofolio</p>
+</div>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+    <span class="close" onclick="closePopup()">&times;</span>
+    <img id="popup-img">
+</div>
+
+<script>
+function openPopup(img){
+    document.getElementById("popup").style.display = "flex";
+    document.getElementById("popup-img").src = img.src;
+}
+
+function closePopup(){
+    document.getElementById("popup").style.display = "none";
+}
+</script>
+
+</body>
+</html>
